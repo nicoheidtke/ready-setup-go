@@ -29,7 +29,7 @@ jobs:
         with:
           ref: ${{ inputs.source-sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: ${{ matrix.go }}
           cache: true
@@ -61,7 +61,7 @@ jobs:
         with:
           ref: ${{ inputs.source-sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.1'
           cache: true
@@ -116,7 +116,7 @@ jobs:
         with:
           ref: ${{ inputs.source-sha || github.sha }}
           persist-credentials: false
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.1'
           cache: false

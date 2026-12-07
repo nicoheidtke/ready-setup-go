@@ -48,7 +48,7 @@ jobs:
       REQUESTED_VERSION: ${{ inputs.go-version }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.1'
           cache: false
@@ -100,7 +100,7 @@ jobs:
           repository: WillAbides/ready-setup-go
           ref: ${{ needs.revisions.outputs.faster }}
           path: _baselines/faster
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.1'
           cache: false
@@ -128,7 +128,7 @@ jobs:
           echo "faster-cache=$RUNNER_TEMP/faster/tools" >> "$GITHUB_OUTPUT"
       - name: Seed official tool cache
         if: matrix.scenario != 'cold'
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@v7.1.0
         env:
           RUNNER_TOOL_CACHE: ${{ steps.scenario.outputs.official-cache }}
           RUNNER_TEMP: ${{ runner.temp }}/official
@@ -137,7 +137,7 @@ jobs:
           cache: false
       - name: Seed faster tool cache
         if: matrix.scenario != 'cold'
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@v7.1.0
         env:
           RUNNER_TOOL_CACHE: ${{ steps.scenario.outputs.faster-cache }}
           RUNNER_TEMP: ${{ runner.temp }}/faster
@@ -146,7 +146,7 @@ jobs:
           cache: false
       - name: Seed faster tool cache
         if: matrix.scenario != 'cold'
-        uses: actions/setup-go@v7.0.0
+        uses: actions/setup-go@v7.1.0
         env:
           RUNNER_TOOL_CACHE: ${{ steps.scenario.outputs.faster-cache }}
           RUNNER_TEMP: ${{ runner.temp }}/faster
@@ -237,7 +237,7 @@ jobs:
       actions: read
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: '1.27.1'
           cache: false
