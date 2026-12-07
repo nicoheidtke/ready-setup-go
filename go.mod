@@ -2,4 +2,4 @@ module ready-setup-go
 
 go 1.26.0
 
-require github.com/klauspost/compress v1.20.4
+require github.com/klauspost/compress v1.20.5
